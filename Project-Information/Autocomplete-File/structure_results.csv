@@ -1,0 +1,13 @@
+size,solution,metric,value
+100,HashMap,max_chain_length,3
+100,AVLTree,tree_height,7
+1000,HashMap,max_chain_length,4
+1000,AVLTree,tree_height,11
+5000,HashMap,max_chain_length,4
+5000,AVLTree,tree_height,14
+10000,HashMap,max_chain_length,5
+10000,AVLTree,tree_height,15
+100000,HashMap,max_chain_length,6
+100000,AVLTree,tree_height,19
+333333,HashMap,max_chain_length,7
+333333,AVLTree,tree_height,21

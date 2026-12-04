@@ -95,6 +95,16 @@ public class ChainHashMap<K, V> {
     // How many key-value pairs are in the map
     public int size() { return size; }
 
+    public int maxChainLength() {
+        int max = 0;
+        for (LinkedList<Entry<K, V>> bucket : table) {
+            if (bucket != null && bucket.size() > max) {
+                max = bucket.size();
+            }
+        }
+        return max;
+    }
+    
     public List<K> keySet() {
         // Make a list big enough for every key
         List<K> keys = new ArrayList<>(size);

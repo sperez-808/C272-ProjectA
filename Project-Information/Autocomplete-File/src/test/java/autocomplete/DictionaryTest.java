@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import java.util.TreeMap;
@@ -274,19 +275,31 @@ abstract class DictionaryTest {
             assertEquals(bruteForceFromMap(ref, prefix, k), dict.complete(prefix, k),
                     "prefix='" + prefix + "', k=" + k);
         }
+
         // Interleave removes and re-check
-        List<String> keys = new ArrayList<>(ref.keySet());
         for (int t = 0; t < 200; t++) {
-            String w = keys.get(rnd.nextInt(keys.size()));
-            // It was inserted above, so removing it will return true
-            assertTrue(dict.remove(w));
-            ref.remove(w);
-            // After each remove, complete() should still agree with the oracle
+
+        // Generate a random word, including possible duplicates
+        String w = "p"
+            + (char) ('a' + rnd.nextInt(6))
+            + (char) ('a' + rnd.nextInt(6));
+
+            // Check whether the word exists in the reference map
+            boolean expected = ref.remove(w) != null;
+
+            // The dictionary should return the same result
+            assertEquals(expected, dict.remove(w));
+
+            // Check that autocomplete still matches the reference
             String prefix = w.substring(0, 1);
-            assertEquals(bruteForceFromMap(ref, prefix, 5), dict.complete(prefix, 5),
-                    "after removing " + w);
-        }
+
+            assertEquals(
+            bruteForceFromMap(ref, prefix, 5),
+            dict.complete(prefix, 5)
+        );
     }
+        }
+    
 
     // ------------------------------------------------------------------
     // Workloads

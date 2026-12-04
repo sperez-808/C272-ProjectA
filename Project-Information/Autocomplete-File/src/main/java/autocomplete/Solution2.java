@@ -225,6 +225,12 @@ public class Solution2 implements Dictionary {
         return n == null ? -1 : n.height;
     }
 
+
+    public int treeHeight() {
+        return height(root);
+    }
+
+
     // Ddapted from BinarySearchTree.
     private void updateHeight(Node n) {
         // Find the greater height of the two children,add one for the current node

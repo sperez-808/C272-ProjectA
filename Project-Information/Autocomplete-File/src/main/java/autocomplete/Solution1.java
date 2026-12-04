@@ -81,4 +81,10 @@ public class Solution1 implements Dictionary {
         //return number of stored words
         return dictionary.size();
     }
+
+
+    public int maxChainLength() {
+        return dictionary.maxChainLength();
+    }
+
 }
